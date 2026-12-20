@@ -208,6 +208,7 @@ export async function HelpPageContent() {
           <HelpList
             items={[
               "Område — startsidan med alla kartområden",
+              "Kartöversikt — alla orienteringskartor placerade på en bakgrundskarta (/oversikt)",
               "Visste du att… — dagens tips om en funktion du kanske inte känner till (länk till hjälpen)",
               "Verifiera — tillfällig jämförelse utan uppladdning",
               "Hjälp — översikt, guide, självstudier, buggar och förbättringsförslag (/hjalp)",
@@ -278,6 +279,18 @@ export async function HelpPageContent() {
             formuläret <strong>Skapa nytt kartområde</strong> finns under listan.
           </p>
           <p>Klicka på ett områdesnamn för att öppna detaljsidan med full versionshistorik.</p>
+          <p>
+            <strong>Kartöversikt</strong> i menyn visar alla områden av typen Orientering på en
+            gemensam bakgrundskarta, med kartbilden på rätt plats. Skogen är genomskinlig så
+            bakgrundskartan syns där, men färger och streck ritas heldragna. Zoomar du in används
+            den skarpaste färdiga kartbilden. Bakgrundskartan är nedtonad, och släcks helt när hela
+            fönstret ligger inne i en orienteringskarta. Zoomar du ut så att fönstret går utanför
+            kartan tänds den igen. Där kartor täcker samma mark syns den
+            övre kartan där den har kartbild, och kartan under där den övre är tom. Klicka på en karta eller på
+            namnet i listan för att öppna området. Områden som saknar georeferering, eller där
+            kartbilden inte är klar, listas bredvid i stället för att ritas ut. Sprint, MTBO och
+            SkidO ingår inte.
+          </p>
           {showAdmin && (
             <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
               <p className="font-medium text-slate-900">Administratörer</p>

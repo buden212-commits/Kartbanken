@@ -45,6 +45,9 @@ export async function AppHeader() {
               <Link href="/" className="text-white/80 transition hover:text-white">
                 Område
               </Link>
+              <Link href="/oversikt" className="text-white/80 transition hover:text-white">
+                Kartöversikt
+              </Link>
               <Link href="/verifiera" className="text-white/80 transition hover:text-white">
                 Verifiera
               </Link>

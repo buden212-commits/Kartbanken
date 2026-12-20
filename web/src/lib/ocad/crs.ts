@@ -228,3 +228,34 @@ export function wgs84ToMapCoord(
     return null;
   }
 }
+
+/** Projected CRS meters → WGS84 [longitude, latitude]. */
+export function projectedToWgs84(
+  easting: number,
+  northing: number,
+  epsg: number,
+): [number, number] | null {
+  if (!supportsEpsg(epsg)) return null;
+  ensureProjDefs();
+  try {
+    const [longitude, latitude] = proj4(`EPSG:${epsg}`, "EPSG:4326", [
+      easting,
+      northing,
+    ]) as [number, number];
+    if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) return null;
+    return [longitude, latitude];
+  } catch {
+    return null;
+  }
+}
+
+/** OCAD paper coordinates → WGS84 [longitude, latitude]. */
+export function mapCoordToWgs84(
+  mapX: number,
+  mapY: number,
+  crs: OcadCrsInfo,
+): [number, number] | null {
+  if (!isGeoreferencedCrs(crs)) return null;
+  const [easting, northing] = mapCoordToProjected(mapX, mapY, crs);
+  return projectedToWgs84(easting, northing, crs.epsg);
+}

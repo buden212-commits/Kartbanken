@@ -11,6 +11,9 @@ export default auth((req) => {
   const session = req.auth;
 
   const isAuthRoute = pathname.startsWith("/api/auth");
+  if (pathname === "/maplibre-worker") {
+    return NextResponse.next();
+  }
   const isPublicAuth = pathname === "/login" || pathname === "/register";
   const isPublicProduct = pathname === "/produkt" || pathname.startsWith("/produkt/");
   const isChangePasswordPage = pathname === "/byt-losenord";

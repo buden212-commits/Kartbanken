@@ -7,6 +7,28 @@ export type ReleaseNote = {
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    date: "2026-11-10",
+    title: "Tydligare kartbild i kartöversikten",
+    items: [
+      "Orienteringskartan i kartöversikten blir skarpare när du zoomar in",
+      "Färger och streck ritas heldragna, så att bakgrundskartan inte lyser igenom själva karttecknen. Skogen är fortfarande genomskinlig",
+      "Zoomar du in över en tom del av en karta syns kartan under, till exempel centrala Mora",
+      "Bakgrundskartan släcks när hela fönstret ligger inne i en orienteringskarta, och tänds igen när du zoomar ut",
+    ],
+  },
+  {
+    date: "2026-11-09",
+    title: "Kartöversikt för orientering",
+    items: [
+      "Kartöversikt i menyn visar klubbens orienteringskartor placerade på en bakgrundskarta",
+      "Kartorna ritas utan vit pappersbakgrund, och bakgrundskartan är nedtonad till hälften så att kartbilden syns tydligare",
+      "Där flera kartor täcker samma mark syns bara den översta, så att sjöar och skog inte ligger i lager på varandra",
+      "Klicka på en karta, eller på namnet i listan, för att öppna området",
+      "Områden utan georeferering, eller där kartbilden inte är klar, listas bredvid i stället för att ritas ut",
+      "Sprint, MTBO och SkidO ingår inte i översikten",
+    ],
+  },
+  {
     date: "2026-11-08",
     title: "Före/efter-reglage vid granskning",
     items: [
